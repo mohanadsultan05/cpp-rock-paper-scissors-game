@@ -1,9 +1,9 @@
 #include <iostream>
 #include <ctime>
+
 using namespace std;
 
-
-int ReadPositiveNumber (string message)
+int ReadPositiveNumber(string message)
 {
     int Number = 0;
 
@@ -16,151 +16,129 @@ int ReadPositiveNumber (string message)
     return Number;
 }
 
-int randomNumber (int From , int To)
+int randomNumber(int From, int To)
 {
-    int RandNum = rand() % (To - From + 1 ) + From;
-
-    return RandNum;
+    return rand() % (To - From + 1) + From;
 }
 
-bool playGainorNot()
+bool playAgainOrNot()
 {
     char Repeat;
     cout << "\nDo you want to play again? [Y/N]: ";
     cin >> Repeat;
+
     return (Repeat == 'Y' || Repeat == 'y');
 }
 
-
-void Printtheresult (int Round , int Computer , int Player , int Draw)
+void PrintResult(int Round, int Computer, int Player, int Draw)
 {
     cout << "\n------------------------------------------------\n";
-    cout << "              +++ G a m e O v e r +++";
-    cout << "\n------------------------------------------------\n";
-    cout << "------------------[Game result]-------------------\n";
+    cout << "              +++ GAME OVER +++\n";
+    cout << "------------------------------------------------\n";
+    cout << "------------------[Game Result]-------------------\n";
 
-    cout << "Game Rounds          :" << Round << endl;
-    cout << "Player won times     :" << Player << endl;
-    cout << "Computer won times   :" << Computer << endl;
-    cout << "Draw times           :" << Draw << endl;
+    cout << "Game Rounds        : " << Round << endl;
+    cout << "Player won times   : " << Player << endl;
+    cout << "Computer won times : " << Computer << endl;
+    cout << "Draw times         : " << Draw << endl;
 
     if (Computer == Player)
     {
-        cout << "Final Winner     : Draw" << endl;
+        cout << "Final Winner       : Draw" << endl;
         system("color 6F");
     }
     else if (Computer > Player)
     {
-        cout << "Final Winner     : Computer" << endl;
+        cout << "Final Winner       : Computer" << endl;
         system("color 4F");
         cout << "\a";
     }
-
     else
     {
-       cout << "Final Winner     : Player" << endl;
+        cout << "Final Winner       : Player" << endl;
         system("color 2F");
     }
 }
 
-
-void PlayingTime ()
+void PlayingTime()
 {
-    int Counterplayer = 0;
-
-    int counterComputer = 0;
-
+    int CounterPlayer = 0;
+    int CounterComputer = 0;
     int CounterDraw = 0;
 
-    int Rounds = ReadPositiveNumber ("How many Rounds 1 to 100? ");
-    int Userchoose = 0;
-    int Computerchoose = 0;
+    int Rounds = ReadPositiveNumber("How many rounds (1 to 100)? ");
+    int UserChoose = 0;
+    int ComputerChoose = 0;
 
-    for (int i = 0 ; i < Rounds ; i++)
+    for (int i = 0; i < Rounds; i++)
     {
+        cout << "\nRound [" << i + 1 << "] begins:\n";
 
-        cout << "\nRound[" << i + 1 << "] begins: \n\n";
         do
         {
-           cout << "You choice: [1]: Stone , [2] =  Paper , [3]: Scissors? ";
-           cin >> Userchoose;
-           Computerchoose = randomNumber(1 , 3);
+            cout << "Your choice: [1] Stone, [2] Paper, [3] Scissors? ";
+            cin >> UserChoose;
 
-           cout << "\n______________Round[" << i + 1 << "]__________________\n";
+            ComputerChoose = randomNumber(1, 3);
 
-        } while (Userchoose < 1 || Userchoose > 3);
+            cout << "\n____________ Round [" << i + 1 << "] ____________\n";
 
+        } while (UserChoose < 1 || UserChoose > 3);
 
-        if (Userchoose == 1)
-        {
-        cout << "Player1 choice: Stone" << endl;
-        }
-         else if (Userchoose == 2)
-         {
-         cout << "Player1 choice: Paper" << endl;
-
-         }
+        if (UserChoose == 1)
+            cout << "Player choice: Stone\n";
+        else if (UserChoose == 2)
+            cout << "Player choice: Paper\n";
         else
-        {
-        cout << "Player1 choice: Scissors" << endl;
-        }
+            cout << "Player choice: Scissors\n";
 
-        if (Computerchoose == 1)
-        {
-         cout << "Computer choice: Stone" << endl;
-        }
-       else if (Computerchoose == 2)
-       {
-        cout << "Computer choice: Paper" << endl;
-       }
+        if (ComputerChoose == 1)
+            cout << "Computer choice: Stone\n";
+        else if (ComputerChoose == 2)
+            cout << "Computer choice: Paper\n";
         else
-        {
-       cout << "Computer choice: Scissors" << endl;
-        }
+            cout << "Computer choice: Scissors\n";
 
-        if (Userchoose == Computerchoose)
+        if (UserChoose == ComputerChoose)
         {
-            cout << "Round winner: Draw \n";
-            system("color 6F");
+            cout << "Round winner: Draw\n";
             CounterDraw++;
+            system("color 6F");
         }
-        else if ((Userchoose == 2 && Computerchoose == 1) ||
-                 (Userchoose == 3 && Computerchoose == 2)  ||
-                 (Userchoose == 1 && Computerchoose == 3))
+        else if ((UserChoose == 2 && ComputerChoose == 1) ||
+                 (UserChoose == 3 && ComputerChoose == 2) ||
+                 (UserChoose == 1 && ComputerChoose == 3))
         {
-            cout << "Round winner: Player1 \n";
+            cout << "Round winner: Player\n";
+            CounterPlayer++;
             system("color 2F");
-            Counterplayer++;
         }
         else
         {
-            cout << "Round winner: Computer \n";
+            cout << "Round winner: Computer\n";
+            CounterComputer++;
             system("color 4F");
             cout << "\a";
-            counterComputer++;
         }
 
-
-   cout << "______________________________________\n";
-
+        cout << "______________________________________\n";
     }
-    Printtheresult(Rounds ,counterComputer ,Counterplayer , CounterDraw);
 
+    PrintResult(Rounds, CounterComputer, CounterPlayer, CounterDraw);
 }
 
-void AlltheGame ()
+void AllTheGame()
 {
     do
     {
         system("cls");
         system("color 07");
-        PlayingTime ();
-    } while (playGainorNot());
+        PlayingTime();
+    } while (playAgainOrNot());
 }
 
-int main ()
+int main()
 {
     srand((unsigned)time(NULL));
-   AlltheGame ();
-
+    AllTheGame();
 }
